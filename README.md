@@ -4,6 +4,7 @@ Miu Desktop là ứng dụng pet cho Windows. Miu tóc xanh tím tự chạy nga
 
 **GitHub** [@khanhskyLVT](https://github.com/khanhskyLVT)
 
+![Ảnh demo](images/demo.png)
 ## Chạy Miu trên Windows
 
 1. Lấy file `Miu.exe` đã build. Nếu bạn tải mã nguồn, xem mục [Build từ mã nguồn](#build-từ-mã-nguồn).
