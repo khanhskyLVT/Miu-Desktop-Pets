@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Miu</AssemblyName>
+    <Product>Miu Desktop Pet</Product>
+    <ApplicationManifest>Miu.manifest</ApplicationManifest>
+    <ApplicationIcon>Miu.ico</ApplicationIcon>
+    <!-- The manifest sets WPF DPI awareness before any window is created. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Miu.ico" LogicalName="Miu.Icon.ico" />
+    <EmbeddedResource Include="assets/miu-spritesheet.png" LogicalName="Miu.Spritesheet.png" />
+    <EmbeddedResource Include="assets/miu-activities.png" LogicalName="Miu.Activities.png" />
+  </ItemGroup>
+</Project>

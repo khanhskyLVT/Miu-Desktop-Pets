@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBackground">#F4F0F9</SolidColorBrush>
+    <SolidColorBrush x:Key="Surface">#FCFAFE</SolidColorBrush>
+    <SolidColorBrush x:Key="Raised">#F0E9F8</SolidColorBrush>
+    <SolidColorBrush x:Key="ControlBackground">#EDE5F5</SolidColorBrush>
+    <SolidColorBrush x:Key="Hovered">#E1D4EF</SolidColorBrush>
+    <SolidColorBrush x:Key="Pressed">#D5C4E8</SolidColorBrush>
+    <SolidColorBrush x:Key="Line">#B7A5C9</SolidColorBrush>
+    <SolidColorBrush x:Key="Text">#292038</SolidColorBrush>
+    <SolidColorBrush x:Key="Muted">#61536F</SolidColorBrush>
+    <SolidColorBrush x:Key="Accent">#623795</SolidColorBrush>
+    <SolidColorBrush x:Key="Primary">#7347B5</SolidColorBrush>
+    <SolidColorBrush x:Key="PrimaryHovered">#6539A6</SolidColorBrush>
+    <SolidColorBrush x:Key="PrimaryPressed">#562A94</SolidColorBrush>
+    <SolidColorBrush x:Key="Error">#9E294D</SolidColorBrush>
+    <SolidColorBrush x:Key="Hunger">#AE5B25</SolidColorBrush>
+    <SolidColorBrush x:Key="Thirst">#2B669F</SolidColorBrush>
+</ResourceDictionary>
