@@ -89,6 +89,55 @@ dotnet run --project .\MiuDesktop.csproj
 
 Dùng lệnh này để kiểm tra thay đổi trên máy phát triển. Chạy lại `build.bat` khi cần tạo file phát hành mới.
 
+## Tạo thêm skin cho Miu
+
+Mỗi skin dùng hai bộ ảnh PNG được nhúng vào app khi build. Dùng hai bộ ảnh có sẵn trong [assets/](assets/) làm mẫu để skin mới chạy được cùng các hoạt ảnh của Miu.
+
+### 1. Vẽ bộ ảnh
+
+- Dùng PNG nền trong suốt và lưới **192 × 208 px mỗi ô**. Mỗi ô chứa một khung hình đầy đủ. Xếp các khung từ trái sang phải, bắt đầu từ cột đầu tiên và chừa trong suốt ở những ô dư.
+- Giữ tỉ lệ nhân vật và vị trí chân chạm đất nhất quán giữa các khung đứng, chạy và hoạt động tại chỗ để hình không bị nảy. Ở hàng nhảy, vẽ quỹ đạo lên xuống trong chính các ô ảnh.
+- Kiểm tra cả hướng chạy sang trái và sang phải. Có thể lật ngang bộ khung nếu thiết kế đối xứng. Với tóc, phụ kiện hoặc họa tiết lệch một bên, vẽ riêng từng hướng để giữ đúng thiết kế.
+
+**Bộ di chuyển** có kích thước **1536 × 2288 px**, gồm 8 cột và 11 hàng. Bảng dưới đếm hàng từ trên xuống, bắt đầu từ 1.
+
+| Hàng | Hoạt ảnh | Số khung được đọc |
+| --- | --- | --- |
+| 1 | Đứng yên | 6 |
+| 2 | Chạy sang phải | 8 |
+| 3 | Chạy sang trái | 8 |
+| 4 | Ô dự phòng | 0 |
+| 5 | Nhảy và tiếp đất | 5 |
+| 6–11 | Ô dự phòng | 0 |
+
+**Bộ hoạt động** có kích thước **960 × 1456 px**, gồm 5 cột và 7 hàng. Mỗi hàng dùng đủ 5 khung. Xếp theo thứ tự **Dưỡng da → Chụp selfie → Gõ code → Uống trà → Ăn bánh → Ngủ → Đọc sách**.
+
+Để xem nhanh skin mới trong app, có thể thay tạm nội dung hai ảnh `assets/miu-spritesheet.png` và `assets/miu-activities.png` trong một bản sao mã nguồn rồi chạy `dotnet run --project .\MiuDesktop.csproj`.
+
+### 2. Đăng ký bộ ảnh mới
+
+Ví dụ đặt hai ảnh là `assets/moon-spritesheet.png` và `assets/moon-activities.png`. Trong [MiuDesktop.csproj](MiuDesktop.csproj), thêm hai dòng sau vào `ItemGroup` chứa các `EmbeddedResource`.
+
+```xml
+<EmbeddedResource Include="assets/moon-spritesheet.png" LogicalName="Miu.Moon.Spritesheet.png" />
+<EmbeddedResource Include="assets/moon-activities.png" LogicalName="Miu.Moon.Activities.png" />
+```
+
+Trong [Sprites.cs](Sprites.cs), cho hàm tạo nhận tiền tố tài nguyên, ví dụ `public Sprites(string resourcePrefix = "Miu")`. Dùng `$"{resourcePrefix}.Spritesheet.png"` và `$"{resourcePrefix}.Activities.png"` làm tên truyền vào hai lời gọi `LoadSheet` tương ứng. Tiền tố `Miu` nạp ảnh gốc. Tiền tố `Miu.Moon` nạp ảnh mới. Giữ nguyên kích thước kiểm tra và thứ tự hàng nếu dùng đúng bố cục ở trên.
+
+### 3. Thêm lựa chọn skin trong Cài đặt
+
+1. Khai báo mỗi skin với một ID, tên hiển thị và tiền tố tài nguyên, ví dụ `miu` / **Miu tóc xanh tím** / `Miu` và `moon` / **Moon** / `Miu.Moon`.
+2. Trong [PetWindow.cs](PetWindow.cs), cho phép thay bộ `Sprites` đang dùng. Khi đổi skin, tạo và nạp bộ ảnh mới trước khi gán vào `sprites` rồi gọi `PaintPet()`. Giữ nguyên `PetMotion` để skin mới dùng chung chuyển động và danh sách hoạt động.
+3. Trong [SettingsWindow.xaml](SettingsWindow.xaml), thêm danh sách chọn ở tab **Ngoại hình**. Trong [SettingsWindow.xaml.cs](SettingsWindow.xaml.cs), nối sự kiện chọn với thao tác đổi skin, cập nhật tên hiển thị và gán lại `Preview.Source = pet.PreviewFrame`. Gọi `QueueSave()` sau khi áp dụng thành công.
+4. Trong [PetPreferences.cs](PetPreferences.cs), thêm `SkinId` với mặc định là `miu`. Ghi ID qua `Capture` và khôi phục khi `Apply`. Dùng Miu nếu file cài đặt cũ thiếu ID hoặc ID đã lưu không còn trong danh sách.
+
+### 4. Chạy thử và build
+
+Chạy từ mã nguồn, chọn từng skin và thử lần lượt đứng yên, chạy hai hướng, nhảy và cả bảy hoạt động. Kiểm tra hình xem trước, mép khung khi tăng kích thước, độ liền mạch từ khung cuối về khung đầu và skin đã chọn sau khi thoát rồi mở lại. Thời lượng từng khung di chuyển nằm trong [Sprites.cs](Sprites.cs). Thời lượng hoạt động nằm trong [PetActivity.cs](PetActivity.cs).
+
+Sau khi kiểm tra, chạy `build.bat` để tạo lại `bin\publish\Miu.exe` có sẵn các bộ ảnh đã đăng ký.
+
 ## Cấu trúc mã nguồn
 
 | File hoặc thư mục | Vai trò |
