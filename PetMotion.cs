@@ -39,6 +39,9 @@ internal sealed class PetMotion
     public Rect Bounds { get; private set; }
     public bool IsJumping => jumpElapsed < JumpDuration;
     public bool IsPerformingActivity => activity is not null;
+    public PetActivity? CurrentActivity => activity;
+    public PetActivity[] RandomActivities { get; set; } = PetActivity.RandomChoices;
+    public double? CurrentActivityDuration => activity is null ? null : activityDuration;
     public PetPose Pose => activity?.Pose ?? (IsJumping ? PetPose.Jump :
         restLeft > 0 ? PetPose.Idle :
         horizontalSpeed < 0 ? PetPose.RunLeft : PetPose.RunRight);
@@ -68,13 +71,13 @@ internal sealed class PetMotion
             jumpElapsed = 0;
     }
 
-    public void StartActivity(PetActivity selected)
+    public void StartActivity(PetActivity selected, double? duration = null, double elapsed = 0)
     {
         jumpElapsed = JumpDuration;
-        activityDuration = selected.Duration;
-        Settle(Math.Max(restLeft, activityDuration + 1.5));
+        activityDuration = duration ?? selected.Duration;
+        Settle(Math.Max(restLeft, activityDuration - elapsed + 1.5));
         activity = selected;
-        activityElapsed = 0;
+        activityElapsed = elapsed;
     }
 
     public void StopActivity() => activity = null;
@@ -106,7 +109,7 @@ internal sealed class PetMotion
             restLeft -= seconds;
             nextActivity -= seconds;
             if (nextActivity <= 0 && !IsJumping)
-                StartActivity(PetActivity.RandomChoices[random.Next(PetActivity.RandomChoices.Length)]);
+                StartActivity(RandomActivities[random.Next(RandomActivities.Length)]);
             if (restLeft > 0 || IsJumping || IsPerformingActivity)
             {
                 restLeft = Math.Max(restLeft, 0.01);

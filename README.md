@@ -1,166 +1,84 @@
-# Miu Desktop
+# Miu Desktop Pets
 
-Miu Desktop là ứng dụng pet cho Windows. Miu tóc xanh tím tự chạy ngang, nhảy và nghỉ giữa các lượt di chuyển. Bạn có thể kéo Miu sang màn hình khác, đổi kích thước và chọn hoạt ảnh hằng ngày trong Cài đặt. Bản public chỉ có một pet là Miu.
+Pet anime chạy trên màn hình Windows, viết bằng C# và WPF. Bạn có thể kéo pet giữa các màn hình, chọn hoạt động và thêm skin bằng hai ảnh PNG. Ứng dụng chạy cục bộ, không yêu cầu tài khoản hay khóa API.
 
-**GitHub** [@khanhskyLVT](https://github.com/khanhskyLVT)
+[Tác giả · khanhskyLVT](https://github.com/khanhskyLVT) · [Repository](https://github.com/khanhskyLVT/Miu-Desktop-Pets)
 
-![Ảnh demo](images/demo.png)
-## Chạy Miu trên Windows
+## Chạy từ mã nguồn
 
-1. Lấy file `Miu.exe` đã build. Nếu bạn tải mã nguồn, xem mục [Build từ mã nguồn](#build-từ-mã-nguồn).
-2. Chép `Miu.exe` vào thư mục bạn muốn giữ app rồi nhấp đúp để chạy.
-3. Miu xuất hiện gần góc dưới bên phải màn hình chính. Nhấp đúp biểu tượng Miu trong khay hệ thống để mở Cài đặt. Nếu biểu tượng nằm trong nhóm biểu tượng ẩn, bấm mũi tên cạnh đồng hồ.
+1. Dùng Windows x64 và cài [.NET 8 SDK x64](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Kiểm tra bằng `dotnet --list-sdks`.
+2. Tải đủ thư mục mã nguồn, gồm cả `assets` và `tools`. Dành vài GB trống cho các tệp trung gian.
+3. Chạy `build.bat` tại thư mục chứa `MiuDesktop.csproj`. Lần đầu, công cụ GemmaPack sẽ đóng gói các chuyển động. Chờ đến khi xuất hiện dòng `Built`.
+4. Mở `bin\publish\Miu.exe`. Pet xuất hiện trên màn hình, cửa sổ cài đặt mặc định ẩn. Nhấp đúp biểu tượng Miu trong khay hệ thống hoặc nhấp phải rồi chọn **Cài đặt…**.
 
-Bản phát hành dành cho **Windows x64** và đóng gói sẵn .NET Desktop Runtime cùng ảnh động. Khi chuyển sang máy Windows x64 khác, chỉ cần chép file `Miu.exe`. Chạy pet không cần cài .NET, kết nối Internet hay nhập API key. [Cách .NET đóng gói ứng dụng thành một file](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/).
+Khi chuyển sang máy khác, sao chép **toàn bộ thư mục `bin\publish`**, bao gồm `Live2D`. Máy đích cần [.NET Desktop Runtime 8 x64](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Bản build mặc định dùng .NET đã cài trên máy.
 
-## Điều khiển Miu
+## Skin
 
-| Thao tác | Kết quả |
-| --- | --- |
-| Nhấp chuột trái vào Miu | Miu nhảy tại chỗ hoặc tiếp tục di chuyển ngang trong lúc nhảy. |
-| Giữ chuột trái và kéo Miu | Đặt Miu ở vị trí khác hoặc kéo qua màn hình khác. Khi thả chuột, Miu ở trong vùng làm việc của màn hình đích. |
-| Nhấp đúp biểu tượng Miu trong khay hệ thống | Mở cửa sổ Cài đặt. |
-| Nhấp chuột phải vào biểu tượng Miu | Mở menu **Cài đặt…**, **Tạm dừng / Chạy tiếp**, **Ẩn pet / Hiện pet** và **Thoát**. |
-| Bấm **GitHub · @khanhskyLVT** ở cuối Cài đặt | Mở trang GitHub trong trình duyệt mặc định. |
-| Đóng cửa sổ Cài đặt | App vẫn hoạt động trong khay hệ thống. |
-| Chọn **Thoát** trong menu khay hệ thống | Đóng ứng dụng. |
-
-Cài đặt mặc định ẩn khi mở app. Nếu chạy `Miu.exe` thêm lần nữa khi Miu đang hoạt động, app mở lại Cài đặt của phiên hiện tại.
-
-### Ngoại hình và nhiều màn hình
-
-- Trong tab **Ngoại hình**, kéo thanh **Kích thước** để chọn từ **50% đến 250%**. Nút **Về kích thước mặc định** đặt lại về **125%**.
-- Ba biểu tượng mặt trời, trăng lưỡi liềm và màn hình lần lượt chọn giao diện **Sáng**, **Tối** và **Hệ thống**. Giao diện áp dụng cho cả cửa sổ Cài đặt và menu khay hệ thống.
-- Nút **Sang màn hình tiếp theo** chuyển Miu sang giữa vùng làm việc của màn hình kế tiếp. Nút khả dụng khi Windows nhận diện từ hai màn hình trở lên.
-- **Tạm dừng** dừng di chuyển tự động. Dùng **Ẩn pet** nếu bạn muốn Miu tạm biến mất mà vẫn giữ app trong khay hệ thống.
-
-### Hoạt động hằng ngày
-
-Mở tab **Hoạt động** và bấm nút tương ứng để phát hoạt ảnh ngay. Nếu Miu đang ẩn, chọn một hoạt động sẽ hiện Miu trở lại.
-
-| Hoạt động | Cách bắt đầu |
-| --- | --- |
-| Dưỡng da | Bấm nút hoặc để Miu tự chọn lúc nghỉ. |
-| Chụp selfie | Bấm nút hoặc để Miu tự chọn lúc nghỉ. |
-| Gõ code | Bấm nút **Gõ code**. |
-| Uống trà | Bấm nút hoặc để Miu tự chọn lúc nghỉ. |
-| Ăn bánh | Bấm nút hoặc để Miu tự chọn lúc nghỉ. |
-| Ngủ | Bấm nút hoặc để Miu tự chọn lúc nghỉ. |
-| Đọc sách | Bấm nút hoặc để Miu tự chọn lúc nghỉ. |
-
-Hoạt ảnh hằng ngày dài khoảng **3–6 giây**. Trong các lượt nghỉ sau khi chạy, Miu có **75%** cơ hội lên lịch một hoạt động tự động. Khi tới lúc thực hiện, mỗi hoạt động tự chọn trong bảng có xác suất bằng nhau. Bấm vào Miu để nhảy hoặc bắt đầu kéo sẽ ngắt hoạt ảnh hằng ngày đang phát.
-
-### Cài đặt được lưu ở đâu?
-
-Miu tự lưu kích thước và giao diện theo tài khoản Windows trong file `%LOCALAPPDATA%\MiuDesktopPublic\settings.json`.
-
-Lần đầu mở app, kích thước là **125%** và giao diện là **Tối**. Để đưa cả hai về mặc định, thoát Miu, đổi tên `settings.json` thành `settings.backup.json` rồi mở lại app.
-
-## Build từ mã nguồn
-
-Miu Desktop dùng **C#**, **WPF** và **.NET 8**. Biểu tượng cùng menu khay hệ thống dùng Windows Forms.
-
-### Chuẩn bị
-
-- Máy Windows có [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Chọn mục **SDK** trên trang tải.
-- Mã nguồn có đủ `MiuDesktop.csproj`, `build.bat` và thư mục `assets`.
-- Máy build có thể truy cập [NuGet chính thức](https://api.nuget.org/v3/index.json) để lấy các gói runtime nếu chúng chưa có trong bộ nhớ đệm.
-
-### Tạo một file `Miu.exe`
-
-Mở PowerShell tại thư mục chứa `MiuDesktop.csproj` và chạy lệnh dưới đây.
-
-```powershell
-.\build.bat
-```
-
-Bạn cũng có thể nhấp đúp `build.bat`. File phát hành được tạo ở đường dẫn sau.
-
-```text
-bin\publish\Miu.exe
-```
-
-Script xuất bản cấu hình **Release** cho `win-x64` và gói cả runtime, thư viện native cùng ảnh động vào file thực thi. Dung lượng bản hiện tại khoảng **167 MB**. Khi chia sẻ bản chạy sẵn, gửi file `Miu.exe` trong `bin\publish`. Nếu phát hành qua GitHub, bạn có thể đính kèm file này vào **Releases**. Thư mục `bin` và `obj` đã được bỏ qua trong Git.
-
-### Chạy khi đang sửa mã nguồn
-
-```powershell
-dotnet run --project .\MiuDesktop.csproj
-```
-
-Dùng lệnh này để kiểm tra thay đổi trên máy phát triển. Chạy lại `build.bat` khi cần tạo file phát hành mới.
-
-## Tạo thêm skin cho Miu
-
-Mỗi skin dùng hai bộ ảnh PNG được nhúng vào app khi build. Dùng hai bộ ảnh có sẵn trong [assets/](assets/) làm mẫu để skin mới chạy được cùng các hoạt ảnh của Miu.
-
-### 1. Vẽ bộ ảnh
-
-- Dùng PNG nền trong suốt và lưới **192 × 208 px mỗi ô**. Mỗi ô chứa một khung hình đầy đủ. Xếp các khung từ trái sang phải, bắt đầu từ cột đầu tiên và chừa trong suốt ở những ô dư.
-- Giữ tỉ lệ nhân vật và vị trí chân chạm đất nhất quán giữa các khung đứng, chạy và hoạt động tại chỗ để hình không bị nảy. Ở hàng nhảy, vẽ quỹ đạo lên xuống trong chính các ô ảnh.
-- Kiểm tra cả hướng chạy sang trái và sang phải. Có thể lật ngang bộ khung nếu thiết kế đối xứng. Với tóc, phụ kiện hoặc họa tiết lệch một bên, vẽ riêng từng hướng để giữ đúng thiết kế.
-
-**Bộ di chuyển** có kích thước **1536 × 2288 px**, gồm 8 cột và 11 hàng. Bảng dưới đếm hàng từ trên xuống, bắt đầu từ 1.
-
-| Hàng | Hoạt ảnh | Số khung được đọc |
+| Skin | Chế độ hiển thị | Kích thước |
 | --- | --- | --- |
-| 1 | Đứng yên | 6 |
-| 2 | Chạy sang phải | 8 |
-| 3 | Chạy sang trái | 8 |
-| 4 | Ô dự phòng | 0 |
-| 5 | Nhảy và tiếp đất | 5 |
-| 6–11 | Ô dự phòng | 0 |
+| Miu tóc xanh tím | Sprite 2D | 50–250% |
+| Gemini Chan | Sprite 2D, Live2D tùy chọn | 50–450% |
+| GPT Chan · Pháp sư | Sprite 2D, Live2D tùy chọn | 50–450% |
+| DeepSeek Chan | Sprite 2D, Live2D tùy chọn | 50–450% |
+| Gemma Chan · Tech | Sprite 2D, Live2D tùy chọn | 50–450% |
 
-**Bộ hoạt động** có kích thước **960 × 1456 px**, gồm 5 cột và 7 hàng. Mỗi hàng dùng đủ 5 khung. Xếp theo thứ tự **Dưỡng da → Chụp selfie → Gõ code → Uống trà → Ăn bánh → Ngủ → Đọc sách**.
+## Sử dụng
 
-Để xem nhanh skin mới trong app, có thể thay tạm nội dung hai ảnh `assets/miu-spritesheet.png` và `assets/miu-activities.png` trong một bản sao mã nguồn rồi chạy `dotnet run --project .\MiuDesktop.csproj`.
+- Giữ chuột trái để kéo pet. Trong **Ngoại hình**, bạn có thể chỉnh kích thước hoặc chuyển pet sang màn hình tiếp theo.
+- **Hoạt động** cho phép chọn các động tác và sinh hoạt hằng ngày. Số hoạt động tùy thuộc vào skin.
+- Với bốn skin nâng cao, pet tự ăn khi đói, uống trà khi khát và ngủ khi mệt. Chọn **Ngủ** để nhập số điểm thể lực cần hồi hoặc để trống để hồi đầy. Đồng hồ trong Cài đặt cho biết thời gian còn lại.
+- Pet có thể đọc sách từ 1 đến 3 phút, gõ code khi cửa sổ IDE được nhận diện đang ở tiền cảnh và phản ứng với con trỏ. Chỉnh các tùy chọn tại **Tương tác**.
+- Có thể bật nhắc nghỉ mắt mỗi 80 phút, uống nước mỗi 50 phút, phản ứng khi gõ nhanh và nhún theo âm thanh hệ thống.
+- Chọn biểu tượng mặt trời, mặt trăng hoặc màn hình để dùng giao diện sáng, tối hoặc theo Windows. Để tắt hẳn, nhấp phải biểu tượng khay hệ thống và chọn **Thoát**.
 
-### 2. Đăng ký bộ ảnh mới
+## Live2D tùy chọn
 
-Ví dụ đặt hai ảnh là `assets/moon-spritesheet.png` và `assets/moon-activities.png`. Trong [MiuDesktop.csproj](MiuDesktop.csproj), thêm hai dòng sau vào `ItemGroup` chứa các `EmbeddedResource`.
+Bản nguồn cung cấp các mô hình, chuyển động và mã tích hợp. DLL Cubism Core được cung cấp riêng bởi Live2D. Khi thiếu DLL, ứng dụng vẫn chạy bằng sprite 2D.
 
-```xml
-<EmbeddedResource Include="assets/moon-spritesheet.png" LogicalName="Miu.Moon.Spritesheet.png" />
-<EmbeddedResource Include="assets/moon-activities.png" LogicalName="Miu.Moon.Activities.png" />
-```
+1. Xem điều khoản và tải [Cubism SDK for Native từ Live2D](https://www.live2d.com/en/sdk/download/native/).
+2. Lấy `Live2DCubismCore.dll` cho Windows x86_64 trong SDK. Đặt vào `assets\gemma-live2d\` trước khi build hoặc bên cạnh `Miu.exe` sau khi build.
+3. Khởi động lại Miu và kiểm tra **Cài đặt → Tương tác → Live2D**. Giữ nguyên các tệp `.cells` và `.detail.bin` trong thư mục `Live2D` cạnh ứng dụng.
 
-Trong [Sprites.cs](Sprites.cs), cho hàm tạo nhận tiền tố tài nguyên, ví dụ `public Sprites(string resourcePrefix = "Miu")`. Dùng `$"{resourcePrefix}.Spritesheet.png"` và `$"{resourcePrefix}.Activities.png"` làm tên truyền vào hai lời gọi `LoadSheet` tương ứng. Tiền tố `Miu` nạp ảnh gốc. Tiền tố `Miu.Moon` nạp ảnh mới. Giữ nguyên kích thước kiểm tra và thứ tự hàng nếu dùng đúng bố cục ở trên.
+Xem [thông báo về Cubism Core](assets/gemma-live2d/Core-LICENSE.md) và [thông tin SDK](assets/gemma-live2d/LICENSE.md). Kiểm tra quyền sử dụng mã, hình ảnh và thư viện trước khi phát hành lại.
 
-### 3. Thêm lựa chọn skin trong Cài đặt
+## Thêm skin bằng PNG
 
-1. Khai báo mỗi skin với một ID, tên hiển thị và tiền tố tài nguyên, ví dụ `miu` / **Miu tóc xanh tím** / `Miu` và `moon` / **Moon** / `Miu.Moon`.
-2. Trong [PetWindow.cs](PetWindow.cs), cho phép thay bộ `Sprites` đang dùng. Khi đổi skin, tạo và nạp bộ ảnh mới trước khi gán vào `sprites` rồi gọi `PaintPet()`. Giữ nguyên `PetMotion` để skin mới dùng chung chuyển động và danh sách hoạt động.
-3. Trong [SettingsWindow.xaml](SettingsWindow.xaml), thêm danh sách chọn ở tab **Ngoại hình**. Trong [SettingsWindow.xaml.cs](SettingsWindow.xaml.cs), nối sự kiện chọn với thao tác đổi skin, cập nhật tên hiển thị và gán lại `Preview.Source = pet.PreviewFrame`. Gọi `QueueSave()` sau khi áp dụng thành công.
-4. Trong [PetPreferences.cs](PetPreferences.cs), thêm `SkinId` với mặc định là `miu`. Ghi ID qua `Capture` và khôi phục khi `Apply`. Dùng Miu nếu file cài đặt cũ thiếu ID hoặc ID đã lưu không còn trong danh sách.
+Vào **Ngoại hình → Thêm skin…**, đặt tên rồi chọn hai ảnh có cùng kích thước ô. Dùng nền trong suốt và giữ điểm chạm đất của hai chân nhất quán giữa các khung hình.
 
-### 4. Chạy thử và build
+| Kích thước ô | Ảnh di chuyển, 8 cột × 5 hoặc 11 hàng | Ảnh hoạt động, 5 cột × 7 hàng |
+| --- | --- | --- |
+| 192 × 208 | 1536 × 1040 hoặc 1536 × 2288 | 960 × 1456 |
+| 384 × 416 | 3072 × 2080 hoặc 3072 × 4576 | 1920 × 2912 |
 
-Chạy từ mã nguồn, chọn từng skin và thử lần lượt đứng yên, chạy hai hướng, nhảy và cả bảy hoạt động. Kiểm tra hình xem trước, mép khung khi tăng kích thước, độ liền mạch từ khung cuối về khung đầu và skin đã chọn sau khi thoát rồi mở lại. Thời lượng từng khung di chuyển nằm trong [Sprites.cs](Sprites.cs). Thời lượng hoạt động nằm trong [PetActivity.cs](PetActivity.cs).
+- Ảnh di chuyển dùng hàng 1 cho đứng yên (6 khung), hàng 2 chạy phải (8), hàng 3 chạy trái (8) và hàng 5 nhảy (5). Hàng 4 được bỏ qua.
+- Ảnh hoạt động dùng 5 khung mỗi hàng. Thứ tự từ trên xuống là dưỡng da, selfie, gõ code, uống trà, ăn bánh, ngủ và đọc sách.
+- Tham khảo [ảnh di chuyển mẫu](assets/miu-spritesheet.png) và [ảnh hoạt động mẫu](assets/miu-activities.png). Skin nhập bằng hai PNG sử dụng bộ chuyển động 2D cơ bản.
 
-Sau khi kiểm tra, chạy `build.bat` để tạo lại `bin\publish\Miu.exe` có sẵn các bộ ảnh đã đăng ký.
+## Dữ liệu cục bộ
+
+- Cài đặt và trạng thái được lưu ở `%LOCALAPPDATA%\MiuDesktopPublic\settings.json`. Skin nhập riêng nằm trong thư mục `skins` cùng cấp.
+- Ứng dụng nhận diện IDE bằng tên tiến trình cửa sổ đang dùng. Phản ứng gõ nhanh dựa trên nhịp sự kiện bàn phím. Tính năng nhảy theo nhạc phân tích âm thanh đầu ra của Windows. Hai tính năng sau có thể tắt trong **Tương tác**.
+- Để chuyển cài đặt, thoát Miu trước rồi sao chép cả thư mục `MiuDesktopPublic` vào cùng vị trí trên máy đích.
 
 ## Cấu trúc mã nguồn
 
-| File hoặc thư mục | Vai trò |
+| Thành phần | Vai trò |
 | --- | --- |
-| [Program.cs](Program.cs) | Khởi động app, quản lý một phiên chạy, mở Cài đặt và xử lý menu khay hệ thống. |
-| [PetWindow.cs](PetWindow.cs) | Hiển thị Miu trên desktop, xử lý chuột, kích thước và vị trí trên các màn hình. |
-| [PetMotion.cs](PetMotion.cs) | Điều khiển chạy, nhảy, nghỉ và thời điểm tự chọn hoạt động. |
-| [PetActivity.cs](PetActivity.cs) | Khai báo danh sách hoạt động, các hoạt động được chọn tự động và thời lượng từng khung hình. |
-| [Sprites.cs](Sprites.cs) | Nạp ảnh nhúng và cắt bộ ảnh thành từng khung hình `192 × 208 px`. |
-| [SettingsWindow.xaml](SettingsWindow.xaml) và [SettingsWindow.xaml.cs](SettingsWindow.xaml.cs) | Giao diện Cài đặt và các thao tác bên trong. |
-| [PetPreferences.cs](PetPreferences.cs) | Đọc và lưu kích thước, giao diện vào JSON cục bộ. |
-| [assets/](assets/) | Hai bộ ảnh của Miu, gồm [di chuyển](assets/miu-spritesheet.png) và [hoạt động hằng ngày](assets/miu-activities.png). Cả hai được nhúng khi build. |
-| [MiuDesktop.csproj](MiuDesktop.csproj) và [build.bat](build.bat) | Cấu hình dự án và lệnh tạo bản chạy độc lập. |
+| `Program.cs`, `PetWindow.cs` | Khởi động, khay hệ thống, hiển thị và tương tác |
+| `SettingsWindow.xaml`, `SettingsWindow.xaml.cs` | Giao diện và điều khiển cài đặt |
+| `PetSkin.cs`, `Sprites.cs`, `ImportedSkinStore.cs` | Danh sách skin, đọc ảnh và nhập PNG |
+| `GeminiBehavior.cs`, `GeminiNeeds.cs`, `GeminiActivityTiming.cs` | Chọn hành động, nhu cầu và thời lượng |
+| `GemmaCubism*.cs`, `GemmaActionPose.cs` | Đọc mô hình, điều khiển lưới và chuyển động |
+| `assets` | Ảnh, mô hình và dữ liệu chi tiết theo skin |
+| `tools/GemmaPack` | Công cụ tạo tệp chuyển động từ PNG và `motions.json` khi build |
 
-## Xử lý lỗi thường gặp
+## Khắc phục sự cố
 
-| Hiện tượng | Cách kiểm tra |
+| Hiện tượng | Cách xử lý |
 | --- | --- |
-| Chạy app mà chưa thấy Miu | Kiểm tra góc dưới bên phải màn hình chính và nhóm biểu tượng ẩn trong khay hệ thống. Nếu menu có **Hiện pet**, chọn mục đó. |
-| Miu đứng yên | Kiểm tra mục **Chạy tiếp** trong Cài đặt hoặc menu khay. Nếu Miu đang nghỉ giữa hai lượt chạy, chờ vài giây. |
-| Nút **Sang màn hình tiếp theo** bị mờ | Mở phần cài đặt màn hình của Windows và kiểm tra máy đã nhận diện màn hình thứ hai ở chế độ **Mở rộng**. |
-| `build.bat` báo thiếu SDK | Cài .NET 8 SDK, mở lại PowerShell và chạy `dotnet --list-sdks` để kiểm tra. |
-| Build báo lỗi khi tải gói NuGet | Kiểm tra kết nối đến `api.nuget.org` và chạy lại `build.bat`. Nên chạy từ PowerShell để thấy đầy đủ thông báo lỗi. |
-| Không ghi được file phát hành | Nếu đang chạy bản `bin\publish\Miu.exe` cũ, chọn **Thoát** trong khay rồi chạy lại `build.bat`. |
-| Máy đích yêu cầu cài .NET Desktop Runtime | Kiểm tra file đang chạy có phải `bin\publish\Miu.exe` do `build.bat` tạo ra hay không. |
+| Mở ứng dụng nhưng không thấy bảng cài đặt | Mở biểu tượng ẩn trên thanh tác vụ, nhấp đúp Miu hoặc chạy lại `Miu.exe`. |
+| Thiếu SDK hoặc gói tham chiếu khi build | Kiểm tra SDK .NET 8 x64. `NuGet.Config` mặc định dùng thành phần đã cài trên máy. |
+| Màn hình báo đang dùng 2D | Kiểm tra phiên bản x64 của DLL, vị trí cạnh `Miu.exe` và thư mục `Live2D`, sau đó khởi động lại. |
+| Build báo tệp đang bị sử dụng | Chọn **Thoát** trong khay hệ thống trước khi build lại. |
+| Thiếu ảnh khi đóng gói | Kiểm tra thư mục `assets` và chạy lại `build.bat` từ thư mục gốc của dự án. |

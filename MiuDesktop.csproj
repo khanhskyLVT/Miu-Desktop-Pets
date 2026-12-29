@@ -7,14 +7,59 @@
     <Nullable>enable</Nullable>
     <AssemblyName>Miu</AssemblyName>
     <Product>Miu Desktop Pet</Product>
+    <Copyright>Copyright (c) 2026 Miu Desktop</Copyright>
     <ApplicationManifest>Miu.manifest</ApplicationManifest>
     <ApplicationIcon>Miu.ico</ApplicationIcon>
     <!-- The manifest sets WPF DPI awareness before any window is created. -->
     <NoWarn>$(NoWarn);WFAC010</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Miu.ico" LogicalName="Miu.Icon.ico" />
     <EmbeddedResource Include="assets/miu-spritesheet.png" LogicalName="Miu.Spritesheet.png" />
+    <EmbeddedResource Include="Miu.ico" LogicalName="Miu.Icon.ico" />
     <EmbeddedResource Include="assets/miu-activities.png" LogicalName="Miu.Activities.png" />
+    <EmbeddedResource Include="assets/gemini-motion.png" LogicalName="Miu.Gemini.Motion.png" />
+    <EmbeddedResource Include="assets/gemini-activities.png" LogicalName="Miu.Gemini.Activities.png" />
+    <EmbeddedResource Include="assets/gemini-interactions.png" LogicalName="Miu.Gemini.Interactions.png" />
+    <EmbeddedResource Include="assets/gemini-24/*.png" LogicalName="Miu.Gemini.Clips.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets/scholar-motion.png" LogicalName="Miu.Scholar.Motion.png" />
+    <EmbeddedResource Include="assets/scholar-rig.png" LogicalName="Miu.Scholar.Rig.png" />
+    <EmbeddedResource Include="assets/scholar-activities.png" LogicalName="Miu.Scholar.Activities.png" />
+    <EmbeddedResource Include="assets/scholar-glide.png" LogicalName="Miu.Scholar.Glide.png" />
+    <EmbeddedResource Include="assets/scholar-24/*.png" LogicalName="Miu.Scholar.Clips.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets/deepseek-motion.png" LogicalName="Miu.DeepSeek.Motion.png" />
+    <EmbeddedResource Include="assets/deepseek-activities.png" LogicalName="Miu.DeepSeek.Activities.png" />
+    <EmbeddedResource Include="assets/deepseek-glide.png" LogicalName="Miu.DeepSeek.Glide.png" />
+    <EmbeddedResource Include="assets/deepseek-24/*.png" LogicalName="Miu.DeepSeek.Clips.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets/gemma-motion.png" LogicalName="Miu.Gemma.Motion.png" />
+    <EmbeddedResource Include="assets/gemma-neck.png" LogicalName="Miu.Gemma.Neck.png" />
+    <EmbeddedResource Include="assets/gemma-rig.png" LogicalName="Miu.Gemma.Rig.png" />
+    <EmbeddedResource Include="assets/gemma-activities.png" LogicalName="Miu.Gemma.Activities.png" />
+    <EmbeddedResource Include="assets/gemma-glide.png" LogicalName="Miu.Gemma.Glide.png" />
+    <EmbeddedResource Include="assets/gemma-24/*.png" LogicalName="Miu.Gemma.Clips.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets/gemma-live2d/Gemma.moc3" LogicalName="Miu.Gemma.moc3" />
+    <EmbeddedResource Include="assets/gemma-live2d/texture_00.png" LogicalName="Miu.Gemma.Texture.png" />
+    <Compile Remove="tools/GemmaPack/**/*.cs" />
+    <GemmaInput Include="assets/gemma-live2d/actions/*.png;assets/gemma-live2d/actions/motions.json;tools/GemmaPack/Pack.cs;tools/GemmaPack/GemmaPack.csproj" />
+    <EmbeddedResource Include="obj/Gemma.cells" LogicalName="Miu.Gemma.Cells" />
+    <EmbeddedResource Include="assets/chan-live2d/Scholar/*.moc3" LogicalName="Miu.Scholar.Actions.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets/chan-live2d/DeepSeek/*.moc3" LogicalName="Miu.DeepSeek.Actions.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets/chan-live2d/Gemini/*.moc3" LogicalName="Miu.Gemini.Actions.%(Filename)%(Extension)" />
+    <ChanInput Include="assets/chan-live2d/*/motions.json;assets/scholar-24/*.png;assets/deepseek-24/*.png;assets/gemini-24/*.png;assets/*-glide.png;assets/gemini-interactions.png;tools/GemmaPack/Pack.cs;tools/GemmaPack/GemmaPack.csproj" />
+    <Content Include="obj/ChanLive/Scholar.cells;obj/ChanLive/DeepSeek.cells;obj/ChanLive/Gemini.cells;assets/chan-live2d/*.detail.bin"
+             Link="Live2D/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <EmbeddedResource Include="assets/gemma-live2d/actions/*.moc3"
+                      LogicalName="Miu.Gemma.Actions.%(Filename)%(Extension)" />
+    <Content Condition="Exists('assets/gemma-live2d/Live2DCubismCore.dll')" Include="assets/gemma-live2d/Live2DCubismCore.dll" Link="Live2DCubismCore.dll"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="assets/gemma-live2d/*LICENSE.md" Link="Live2D/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>
+  <Target Name="PackChan" BeforeTargets="PrepareForBuild" Inputs="@(ChanInput)"
+          Outputs="obj/ChanLive/Scholar.cells;obj/ChanLive/DeepSeek.cells;obj/ChanLive/Gemini.cells">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="dotnet run --project tools/GemmaPack/GemmaPack.csproj -c Release -- --chan assets obj/ChanLive" />
+  </Target>
+  <Target Name="PackGemma" BeforeTargets="PrepareForBuild" Inputs="@(GemmaInput)" Outputs="obj/Gemma.cells">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="dotnet run --project tools/GemmaPack/GemmaPack.csproj -c Release -- assets/gemma-live2d/actions obj/Gemma.cells" />
+  </Target>
 </Project>

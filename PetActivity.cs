@@ -19,4 +19,5 @@ internal sealed record PetActivity(PetPose Pose, string Name, int[] FrameMillise
     public double Duration { get; } = FrameMilliseconds.Sum() / 1000.0;
 
     public static readonly PetActivity[] RandomChoices = All.Where(activity => activity.Pose != PetPose.Coding).ToArray();
+    public static readonly PetActivity[] ReadingOnly = All.Where(activity => activity.Pose == PetPose.Reading).ToArray();
 }

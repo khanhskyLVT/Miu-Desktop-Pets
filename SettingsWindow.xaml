@@ -3,7 +3,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Cài đặt · Miu Desktop" WindowStartupLocation="CenterScreen"
-        Width="780" Height="520" MinWidth="530" MinHeight="385"
+        Width="780" Height="635" MinWidth="530" MinHeight="385"
         Background="{DynamicResource WindowBackground}" Foreground="{DynamicResource Text}"
         FontFamily="Segoe UI" FontSize="14">
     <Window.Resources>
@@ -58,8 +58,20 @@
                         </Grid.ColumnDefinitions>
 
                         <StackPanel>
-                            <TextBlock Text="Miu tóc xanh tím" Style="{StaticResource Section}"/>
-                            <DockPanel Margin="0,0,0,4">
+                            <TextBlock Text="Skin và kích thước" Style="{StaticResource Section}"/>
+                            <Label Target="{Binding ElementName=SkinChoice}" Content="_Ngoại hình pet" Padding="0,0,0,5"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="SkinChoice" DisplayMemberPath="Name" SelectionChanged="ChangeSkin"
+                                          ToolTip="{Binding SelectedItem.Name, RelativeSource={RelativeSource Self}}"
+                                          AutomationProperties.Name="Ngoại hình pet"/>
+                                <Button x:Name="AddSkinButton" Grid.Column="1" Content="Thêm skin…"
+                                        Margin="8,0,0,0" Padding="8,5" Click="AddSkin"/>
+                            </Grid>
+                            <DockPanel Margin="0,21,0,4">
                                 <TextBlock x:Name="SizeValue" DockPanel.Dock="Right" FontWeight="SemiBold"
                                            Foreground="{DynamicResource Accent}"/>
                                 <Label Target="{Binding ElementName=SizeSlider}" Content="_Kích thước" Padding="0" />
@@ -68,7 +80,7 @@
                                     SmallChange="5" LargeChange="25" ValueChanged="ChangeSize"
                                     AutomationProperties.Name="Kích thước pet theo phần trăm"/>
                             <DockPanel Margin="0,3,0,14">
-                                <TextBlock Text="250%" DockPanel.Dock="Right" Style="{StaticResource Hint}"/>
+                                <TextBlock x:Name="SizeLimitText" Text="250%" DockPanel.Dock="Right" Style="{StaticResource Hint}"/>
                                 <TextBlock Text="50%" Style="{StaticResource Hint}"/>
                             </DockPanel>
                             <Button Content="Về kích thước mặc định" HorizontalAlignment="Left" Click="ResetSize"/>
@@ -88,7 +100,7 @@
                                 <TextBlock Text="Xem trước" Margin="0,5,0,3" HorizontalAlignment="Center"
                                            Style="{StaticResource Hint}"/>
                                 <Image x:Name="Preview" Height="218" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
-                                       AutomationProperties.Name="Ảnh xem trước của Miu"/>
+                                       AutomationProperties.Name="Ảnh của skin đang chọn"/>
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -98,8 +110,87 @@
             <TabItem Header="Hoạt động">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="19,18" MaxWidth="630" HorizontalAlignment="Stretch">
+                        <Border x:Name="VitalsPanel" Margin="0,0,0,19" Padding="14,11" CornerRadius="8"
+                                Background="{DynamicResource Raised}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="14"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="14"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <TextBlock x:Name="HungerValue" DockPanel.Dock="Right" FontWeight="SemiBold"/>
+                                            <TextBlock Text="Độ đói"/>
+                                        </DockPanel>
+                                        <ProgressBar x:Name="HungerBar" Foreground="{DynamicResource Hunger}" Style="{StaticResource VitalsBar}"
+                                                     AutomationProperties.Name="Độ đói của pet"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <DockPanel>
+                                            <TextBlock x:Name="ThirstValue" DockPanel.Dock="Right" FontWeight="SemiBold"/>
+                                            <TextBlock Text="Độ khát"/>
+                                        </DockPanel>
+                                        <ProgressBar x:Name="ThirstBar" Foreground="{DynamicResource Thirst}" Style="{StaticResource VitalsBar}"
+                                                     AutomationProperties.Name="Độ khát của pet"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <DockPanel>
+                                            <TextBlock x:Name="EnergyValue" DockPanel.Dock="Right" FontWeight="SemiBold"/>
+                                            <TextBlock Text="Thể lực"/>
+                                        </DockPanel>
+                                        <ProgressBar x:Name="EnergyBar" Foreground="{DynamicResource Accent}"
+                                                     Style="{StaticResource VitalsBar}" AutomationProperties.Name="Thể lực của pet"/>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock x:Name="VitalsStatus" Margin="0,8,0,0" Style="{StaticResource Hint}"/>
+                                <DockPanel Margin="0,9,0,0">
+                                    <Button x:Name="WakeButton" DockPanel.Dock="Left" Content="Đánh thức"
+                                            Click="WakePet" ToolTipService.ShowOnDisabled="True"
+                                            ToolTip="Dùng khi pet đang ngủ và thể lực còn ít nhất 15%."/>
+                                    <TextBlock x:Name="SleepCountdown" Margin="12,0,0,0" VerticalAlignment="Center"
+                                               TextWrapping="Wrap" Foreground="{DynamicResource Accent}"
+                                               FontWeight="SemiBold" Visibility="Collapsed"/>
+                                    <TextBlock x:Name="WakeClock" Margin="12,0,0,0" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource Muted}" TextWrapping="Wrap"
+                                               Visibility="{Binding Visibility, ElementName=SleepCountdown}"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
                         <TextBlock Text="Hoạt động hằng ngày" Style="{StaticResource Section}"/>
                         <WrapPanel x:Name="DailyActions"/>
+                        <Border Height="1" Background="{DynamicResource Line}" Margin="0,13,0,16"/>
+                        <TextBlock Text="Động tác đặc biệt" Style="{StaticResource Section}"/>
+                        <TextBlock x:Name="ActionsNotice" Text="Chọn một trong các skin Chan để dùng các động tác này."
+                                   Margin="0,0,0,12" Style="{StaticResource Hint}"/>
+                        <WrapPanel x:Name="SpecialActions"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Tương tác">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="19,18" MaxWidth="630" HorizontalAlignment="Stretch">
+                        <TextBlock Text="Chuột, bàn phím và cửa sổ" Style="{StaticResource Section}"/>
+                        <TextBlock x:Name="OptionsNotice" Text="Chọn một trong các skin Chan để dùng các tùy chọn này."
+                                   Margin="0,0,0,14" Style="{StaticResource Hint}"/>
+                        <StackPanel x:Name="GeminiOptions">
+                            <CheckBox x:Name="LiveIdleRig" Content="Rig VTuber khi đứng yên"/>
+                            <CheckBox x:Name="GemmaCubismMode" Content="Live2D"
+                                      ToolTip="Dùng chung cho GPT Chan, Gemini Chan, DeepSeek Chan và Gemma Chan. Bỏ chọn để dùng ảnh động 2D."/>
+                            <CheckBox x:Name="FollowPointer" Content="Nhìn theo con trỏ"/>
+                            <CheckBox x:Name="ChasePointer" Content="Chơi với con trỏ khi di chuột gần pet"/>
+                            <CheckBox x:Name="AutoPerch" Content="Tự ngồi trên mép cửa sổ đang mở"/>
+                            <CheckBox x:Name="TypingReaction" Content="Phản ứng khi gõ nhanh"/>
+                            <Border Height="1" Background="{DynamicResource Line}" Margin="0,4,0,17"/>
+                            <TextBlock Text="Nhắc nhở và âm thanh" Style="{StaticResource Section}"/>
+                            <CheckBox x:Name="Reminders" Content="Nhắc nghỉ mắt mỗi 80 phút và uống nước mỗi 50 phút"
+                                      ToolTip="Lịch nhắc nghỉ mắt tiếp tục tính khi pet tạm dừng hoặc khi bạn không dùng máy."/>
+                            <CheckBox x:Name="DanceToAudio" Content="Nhún theo nhịp âm thanh hệ thống"/>
+                        </StackPanel>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
@@ -108,14 +199,8 @@
         <DockPanel Grid.Row="2" Margin="0,11,0,0" LastChildFill="True">
             <Button DockPanel.Dock="Right" Content="Đóng cài đặt" Click="CloseSettings"
                     Margin="12,0,0,0"/>
-            <TextBlock DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center">
-                <Hyperlink x:Name="GitHubLink" NavigateUri="https://github.com/khanhskyLVT"
-                           Foreground="{DynamicResource Accent}" ToolTip="Mở GitHub trong trình duyệt"
-                           RequestNavigate="OpenGitHub">GitHub · @khanhskyLVT</Hyperlink>
-            </TextBlock>
-            <TextBlock x:Name="SaveStatus" Text="Các tùy chọn được tự lưu." VerticalAlignment="Center" TextWrapping="Wrap"
+            <TextBlock x:Name="SaveStatus" Text="Các tùy chọn được tự lưu." VerticalAlignment="Center"
                        Style="{StaticResource Hint}" AutomationProperties.LiveSetting="Polite"/>
         </DockPanel>
     </Grid>
 </Window>
-

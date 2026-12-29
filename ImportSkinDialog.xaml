@@ -1,0 +1,49 @@
+<Window x:Class="MiuDesktop.ImportSkinDialog"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thêm skin mới · Miu Desktop" WindowStartupLocation="CenterOwner"
+        Width="460" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="{DynamicResource WindowBackground}" Foreground="{DynamicResource Text}"
+        FontFamily="Segoe UI" FontSize="14">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SettingsTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <StackPanel Margin="22,20" KeyboardNavigation.TabNavigation="Cycle">
+        <StackPanel x:Name="Inputs">
+            <Label Target="{Binding ElementName=SkinName}" Content="_Tên skin" Padding="0,0,0,5"/>
+            <TextBox x:Name="SkinName" MinHeight="34" Padding="8,5"
+                     VerticalContentAlignment="Center" TextChanged="UpdateForm"/>
+
+            <Label Target="{Binding ElementName=PickMotion}" Content="Ảnh _di chuyển" Padding="0,12,0,5"/>
+            <DockPanel>
+                <Button x:Name="PickMotion" DockPanel.Dock="Right" Content="Chọn PNG…" Margin="10,0,0,0"
+                        AutomationProperties.Name="Chọn ảnh di chuyển" Click="ChooseMotion"/>
+                <TextBlock x:Name="MotionName" Text="Chưa chọn ảnh" TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" Style="{StaticResource Hint}"/>
+            </DockPanel>
+
+            <Label Target="{Binding ElementName=PickActivities}" Content="Ảnh _hoạt động" Padding="0,10,0,5"/>
+            <DockPanel>
+                <Button x:Name="PickActivities" DockPanel.Dock="Right" Content="Chọn PNG…" Margin="10,0,0,0"
+                        AutomationProperties.Name="Chọn ảnh hoạt động" Click="ChooseActivities"/>
+                <TextBlock x:Name="ActivityName" Text="Chưa chọn ảnh" TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" Style="{StaticResource Hint}"/>
+            </DockPanel>
+        </StackPanel>
+
+        <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" Style="{StaticResource Hint}"
+                   Text="Ảnh di chuyển gồm 8 cột × 5 hoặc 11 hàng. Ảnh hoạt động gồm 5 cột × 7 hàng. Cả hai dùng ô 192 × 208 px hoặc cùng dùng ô 384 × 416 px."/>
+        <TextBlock x:Name="ImportError" Margin="0,8,0,0" Foreground="{DynamicResource Error}"
+                   TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
+        <StackPanel Margin="0,16,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="CancelImport" Content="Hủy" IsCancel="True" MinWidth="72" Margin="0,0,8,0"/>
+            <Button x:Name="ConfirmImport" Content="Thêm skin" IsDefault="True" Click="Import"
+                    IsEnabled="False" MinWidth="98" Style="{StaticResource PrimaryButton}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,8 +1,11 @@
 using System;
+using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Reflection;
 using System.Threading;
 using System.Windows;
+using System.Windows.Threading;
 using Forms = System.Windows.Forms;
 
 namespace MiuDesktop;
@@ -12,8 +15,8 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
-        using var openSettingsRequest = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\MiuDesktopPublic.Settings");
-        using var instance = new Mutex(true, @"Local\MiuDesktopPublic", out bool isFirst);
+        using var openSettingsRequest = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\MiuDesktopPublicPet.Settings");
+        using var instance = new Mutex(true, @"Local\MiuDesktopPublicPet", out bool isFirst);
         if (!isFirst)
         {
             openSettingsRequest.Set();
@@ -28,11 +31,34 @@ internal static class Program
             using var icon = new Icon(iconStream);
             var store = new PetPreferencesStore();
             PetPreferences preferences = store.Load();
-            var pet = new PetWindow();
-            preferences.Apply(pet);
+            var selectedSkin = preferences.ResolveSkin(store.ImportedSkins.Load());
+            PetWindow pet;
+            try
+            {
+                pet = new PetWindow(selectedSkin);
+            }
+            catch (InvalidDataException error) when (selectedSkin.ImportedId.HasValue)
+            {
+                Trace.TraceWarning($"Miu could not open the selected skin: {error.Message}");
+                selectedSkin = PetSkin.Gemini;
+                pet = new PetWindow(selectedSkin);
+            }
+            preferences.Apply(pet, selectedSkin);
             using var menu = new PetTrayMenu(() => pet.SettingsTheme);
             using var tray = new Forms.NotifyIcon { Icon = icon, Text = "Miu Desktop", ContextMenuStrip = menu };
             SettingsWindow? settings = null;
+            PetPreferences lastCheckpoint = preferences;
+
+            void SaveProgress()
+            {
+                var current = PetPreferences.Capture(pet);
+                if (current != lastCheckpoint && store.Save(current))
+                    lastCheckpoint = current;
+            }
+
+            var progressTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
+            progressTimer.Tick += (_, _) => SaveProgress();
+            pet.EyeRestScheduleChanged += SaveProgress;
 
             void OpenSettings()
             {
@@ -72,8 +98,14 @@ internal static class Program
             menu.Items.Add(new Forms.ToolStripSeparator());
             menu.Items.Add("Thoát", null, (_, _) => app.Shutdown());
             tray.DoubleClick += (_, _) => OpenSettings();
-            app.SessionEnding += (_, _) => store.Save(PetPreferences.Capture(pet));
-            app.Exit += (_, _) => tray.Visible = false;
+            app.SessionEnding += (_, _) => SaveProgress();
+            app.Exit += (_, _) =>
+            {
+                progressTimer.Stop();
+                pet.EyeRestScheduleChanged -= SaveProgress;
+                SaveProgress();
+                tray.Visible = false;
+            };
 
             var request = ThreadPool.RegisterWaitForSingleObject(openSettingsRequest,
                 (_, _) => app.Dispatcher.BeginInvoke((Action)OpenSettings), null, Timeout.Infinite, false);
@@ -81,6 +113,8 @@ internal static class Program
             {
                 tray.Visible = true;
                 pet.SetPetVisible(true);
+                SaveProgress();
+                progressTimer.Start();
                 app.Run();
             }
             finally
