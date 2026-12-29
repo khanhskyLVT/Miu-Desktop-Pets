@@ -1,84 +1,184 @@
 # Miu Desktop Pets
 
-Pet anime chạy trên màn hình Windows, viết bằng C# và WPF. Bạn có thể kéo pet giữa các màn hình, chọn hoạt động và thêm skin bằng hai ảnh PNG. Ứng dụng chạy cục bộ, không yêu cầu tài khoản hay khóa API.
+> [!IMPORTANT]
+> **Development is ending.** I've decided to stop developing Miu Desktop Pets. I have no plans for further features, bug fixes, or compatibility updates. I'm leaving the source and build instructions here for anyone who wants to explore how Miu works.
+>
+> Thank you to everyone who tried Miu, reported bugs, or shared ideas. — [khanhskyLVT](https://github.com/khanhskyLVT)
 
-[Tác giả · khanhskyLVT](https://github.com/khanhskyLVT) · [Repository](https://github.com/khanhskyLVT/Miu-Desktop-Pets)
+Miu is a Windows desktop companion built with C#, WPF, and .NET 8. Pick one of five characters, drag your pet between monitors, or let it choose what to do while you work. The advanced characters can read, respond to your cursor, type alongside you in an IDE, and remind you to take breaks.
 
-## Chạy từ mã nguồn
+The app runs locally. Its behavior comes from timers, character needs, and desktop events. The character names refer to skins. You don't need an AI service, an account, or an API key.
 
-1. Dùng Windows x64 và cài [.NET 8 SDK x64](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Kiểm tra bằng `dotnet --list-sdks`.
-2. Tải đủ thư mục mã nguồn, gồm cả `assets` và `tools`. Dành vài GB trống cho các tệp trung gian.
-3. Chạy `build.bat` tại thư mục chứa `MiuDesktop.csproj`. Lần đầu, công cụ GemmaPack sẽ đóng gói các chuyển động. Chờ đến khi xuất hiện dòng `Built`.
-4. Mở `bin\publish\Miu.exe`. Pet xuất hiện trên màn hình, cửa sổ cài đặt mặc định ẩn. Nhấp đúp biểu tượng Miu trong khay hệ thống hoặc nhấp phải rồi chọn **Cài đặt…**.
+[Install on Windows](#install-on-windows) · [Controls](#controls) · [Characters](#characters) · [Create a skin](#create-a-skin) · [Build from source](#build-from-source) · [Troubleshooting](#troubleshooting)
 
-Khi chuyển sang máy khác, sao chép **toàn bộ thư mục `bin\publish`**, bao gồm `Live2D`. Máy đích cần [.NET Desktop Runtime 8 x64](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). Bản build mặc định dùng .NET đã cài trên máy.
+![Miu on the Windows desktop alongside the dark settings window and character preview](images/demo.png)
 
-## Skin
+*The screenshot shows the original Miu skin. Available controls vary by character. The app interface is in Vietnamese, so this guide includes the labels you'll see on screen.*
 
-| Skin | Chế độ hiển thị | Kích thước |
-| --- | --- | --- |
-| Miu tóc xanh tím | Sprite 2D | 50–250% |
-| Gemini Chan | Sprite 2D, Live2D tùy chọn | 50–450% |
-| GPT Chan · Pháp sư | Sprite 2D, Live2D tùy chọn | 50–450% |
-| DeepSeek Chan | Sprite 2D, Live2D tùy chọn | 50–450% |
-| Gemma Chan · Tech | Sprite 2D, Live2D tùy chọn | 50–450% |
+## Install on Windows
 
-## Sử dụng
+For Windows x64, the easiest way to get started is the installer.
 
-- Giữ chuột trái để kéo pet. Trong **Ngoại hình**, bạn có thể chỉnh kích thước hoặc chuyển pet sang màn hình tiếp theo.
-- **Hoạt động** cho phép chọn các động tác và sinh hoạt hằng ngày. Số hoạt động tùy thuộc vào skin.
-- Với bốn skin nâng cao, pet tự ăn khi đói, uống trà khi khát và ngủ khi mệt. Chọn **Ngủ** để nhập số điểm thể lực cần hồi hoặc để trống để hồi đầy. Đồng hồ trong Cài đặt cho biết thời gian còn lại.
-- Pet có thể đọc sách từ 1 đến 3 phút, gõ code khi cửa sổ IDE được nhận diện đang ở tiền cảnh và phản ứng với con trỏ. Chỉnh các tùy chọn tại **Tương tác**.
-- Có thể bật nhắc nghỉ mắt mỗi 80 phút, uống nước mỗi 50 phút, phản ứng khi gõ nhanh và nhún theo âm thanh hệ thống.
-- Chọn biểu tượng mặt trời, mặt trăng hoặc màn hình để dùng giao diện sáng, tối hoặc theo Windows. Để tắt hẳn, nhấp phải biểu tượng khay hệ thống và chọn **Thoát**.
+1. Open [Releases](https://github.com/khanhskyLVT/Miu-Desktop-Pets/releases) and look for **Setup.exe** under **Assets**. If a release only offers source archives, follow [Build from source](#build-from-source).
+2. Run the installer. **Start Miu when I sign in to Windows** is selected by default for a new installation. Clear it if you prefer to launch Miu manually. The desktop shortcut is optional.
+3. Launch **Miu Desktop Pets**. The pet appears on the desktop. The settings window stays hidden until you open it.
+4. Find the Miu icon in the Windows system tray. You may need to expand the hidden icons. **Double-click the icon to open Settings.**
 
-## Live2D tùy chọn
+The v1.0.0 installer includes the .NET runtime and installs for the current Windows user. Its default location is `%LOCALAPPDATA%\Programs\MiuDesktopPublic`. The download is about 1.36 GB and the installed files take about 1.9 GB, mostly for character art and animation data.
 
-Bản nguồn cung cấp các mô hình, chuyển động và mã tích hợp. DLL Cubism Core được cung cấp riêng bởi Live2D. Khi thiếu DLL, ứng dụng vẫn chạy bằng sprite 2D.
+To change automatic startup later, open **Task Manager → Startup apps** and look for **Miu Desktop Pets**. To uninstall, open **Windows Settings → Apps → Installed apps**, select **Miu Desktop Pets**, and choose **Uninstall**. See [Local data](#local-data) before clearing saved progress.
 
-1. Xem điều khoản và tải [Cubism SDK for Native từ Live2D](https://www.live2d.com/en/sdk/download/native/).
-2. Lấy `Live2DCubismCore.dll` cho Windows x86_64 trong SDK. Đặt vào `assets\gemma-live2d\` trước khi build hoặc bên cạnh `Miu.exe` sau khi build.
-3. Khởi động lại Miu và kiểm tra **Cài đặt → Tương tác → Live2D**. Giữ nguyên các tệp `.cells` và `.detail.bin` trong thư mục `Live2D` cạnh ứng dụng.
+## Controls
 
-Xem [thông báo về Cubism Core](assets/gemma-live2d/Core-LICENSE.md) và [thông tin SDK](assets/gemma-live2d/LICENSE.md). Kiểm tra quyền sử dụng mã, hình ảnh và thư viện trước khi phát hành lại.
-
-## Thêm skin bằng PNG
-
-Vào **Ngoại hình → Thêm skin…**, đặt tên rồi chọn hai ảnh có cùng kích thước ô. Dùng nền trong suốt và giữ điểm chạm đất của hai chân nhất quán giữa các khung hình.
-
-| Kích thước ô | Ảnh di chuyển, 8 cột × 5 hoặc 11 hàng | Ảnh hoạt động, 5 cột × 7 hàng |
-| --- | --- | --- |
-| 192 × 208 | 1536 × 1040 hoặc 1536 × 2288 | 960 × 1456 |
-| 384 × 416 | 3072 × 2080 hoặc 3072 × 4576 | 1920 × 2912 |
-
-- Ảnh di chuyển dùng hàng 1 cho đứng yên (6 khung), hàng 2 chạy phải (8), hàng 3 chạy trái (8) và hàng 5 nhảy (5). Hàng 4 được bỏ qua.
-- Ảnh hoạt động dùng 5 khung mỗi hàng. Thứ tự từ trên xuống là dưỡng da, selfie, gõ code, uống trà, ăn bánh, ngủ và đọc sách.
-- Tham khảo [ảnh di chuyển mẫu](assets/miu-spritesheet.png) và [ảnh hoạt động mẫu](assets/miu-activities.png). Skin nhập bằng hai PNG sử dụng bộ chuyển động 2D cơ bản.
-
-## Dữ liệu cục bộ
-
-- Cài đặt và trạng thái được lưu ở `%LOCALAPPDATA%\MiuDesktopPublic\settings.json`. Skin nhập riêng nằm trong thư mục `skins` cùng cấp.
-- Ứng dụng nhận diện IDE bằng tên tiến trình cửa sổ đang dùng. Phản ứng gõ nhanh dựa trên nhịp sự kiện bàn phím. Tính năng nhảy theo nhạc phân tích âm thanh đầu ra của Windows. Hai tính năng sau có thể tắt trong **Tương tác**.
-- Để chuyển cài đặt, thoát Miu trước rồi sao chép cả thư mục `MiuDesktopPublic` vào cùng vị trí trên máy đích.
-
-## Cấu trúc mã nguồn
-
-| Thành phần | Vai trò |
+| What you want to do | How to do it |
 | --- | --- |
-| `Program.cs`, `PetWindow.cs` | Khởi động, khay hệ thống, hiển thị và tương tác |
-| `SettingsWindow.xaml`, `SettingsWindow.xaml.cs` | Giao diện và điều khiển cài đặt |
-| `PetSkin.cs`, `Sprites.cs`, `ImportedSkinStore.cs` | Danh sách skin, đọc ảnh và nhập PNG |
-| `GeminiBehavior.cs`, `GeminiNeeds.cs`, `GeminiActivityTiming.cs` | Chọn hành động, nhu cầu và thời lượng |
-| `GemmaCubism*.cs`, `GemmaActionPose.cs` | Đọc mô hình, điều khiển lưới và chuyển động |
-| `assets` | Ảnh, mô hình và dữ liệu chi tiết theo skin |
-| `tools/GemmaPack` | Công cụ tạo tệp chuyển động từ PNG và `motions.json` khi build |
+| Move your pet | Hold the left mouse button and drag. You can cross between monitors. |
+| Switch monitors without dragging | Open **Ngoại hình** (Appearance) and choose **Sang màn hình tiếp theo** (Next monitor). |
+| Change character or size | In **Ngoại hình**, use the skin picker and **Kích thước** (Size) slider. |
+| Choose an activity | Open **Hoạt động** (Activities) and select a supported action. |
+| Configure mouse, keyboard, audio, or reminders | Open **Tương tác** (Interactions) on an advanced character. |
+| Switch theme | Choose the sun, moon, or monitor icon for light, dark, or Windows system mode. |
+| Pause or resume | Right-click the tray icon and choose **Tạm dừng** or **Chạy tiếp**. |
+| Hide or show the pet | Choose **Ẩn pet** or **Hiện pet** from the tray menu. |
+| Close the app completely | Right-click the tray icon and choose **Thoát** (Exit). Closing Settings leaves the pet running. |
 
-## Khắc phục sự cố
+## Characters
 
-| Hiện tượng | Cách xử lý |
+| Name in the app | Character | Size range | Rendering |
+| --- | --- | --- | --- |
+| Miu tóc xanh tím | Original Miu | 50–250% | 2D sprites |
+| Gemini Chan | Gemini | 50–450% | 2D sprites or optional Live2D |
+| GPT Chan · Pháp sư | Scholar mage | 50–450% | 2D sprites or optional Live2D |
+| DeepSeek Chan | DeepSeek | 50–450% | 2D sprites or optional Live2D |
+| Gemma Chan · Tech | Gemma | 50–450% | 2D sprites or optional Live2D |
+
+**Original Miu** and imported PNG skins use a basic set of movement and daily activity animations. The **four advanced characters** share a behavior system with additional gestures, window interactions, hunger, thirst, and energy. Some actions depend on the character's design. For example, Gemini and Gemma can play with their tail ribbons.
+
+### How activities work
+
+- **Movement:** Pets can walk or run, jump, land, peek around the screen edge, and interact with suitable window edges. A window needs an accessible edge and enough space for the pet.
+- **Reading:** An autonomous reading session lasts a randomly chosen 1–3 minutes. Repeated interruptions can make the pet put the book away.
+- **Coding:** Bring a supported editor such as VS Code, Visual Studio, Android Studio, IntelliJ IDEA, Cursor, or Rider to the foreground. The pet can start coding without you typing. Meals, sleep, and manual interactions can take priority. You can also start coding from Activities.
+- **Cursor play:** Move the pointer near an idle pet and keep moving it around. With pointer play enabled, the pet may chase or pounce on it.
+- **Typing and music:** Enable **Phản ứng khi gõ nhanh** for short typing reactions or **Nhún theo nhịp âm thanh hệ thống** to react to system audio. Both are off by default.
+- **Reminders:** When enabled, eye-rest reminders run every 80 minutes and water reminders every 50 minutes. A sleeping pet waits until it wakes to show a pending reminder.
+
+### Food, water, and sleep
+
+The following timings assume the pet starts rested, fed, and hydrated. Hunger and thirst accumulate at one quarter of their usual rate while the pet sleeps.
+
+| Condition | What happens |
 | --- | --- |
-| Mở ứng dụng nhưng không thấy bảng cài đặt | Mở biểu tượng ẩn trên thanh tác vụ, nhấp đúp Miu hoặc chạy lại `Miu.exe`. |
-| Thiếu SDK hoặc gói tham chiếu khi build | Kiểm tra SDK .NET 8 x64. `NuGet.Config` mặc định dùng thành phần đã cài trên máy. |
-| Màn hình báo đang dùng 2D | Kiểm tra phiên bản x64 của DLL, vị trí cạnh `Miu.exe` và thư mục `Live2D`, sau đó khởi động lại. |
-| Build báo tệp đang bị sử dụng | Chọn **Thoát** trong khay hệ thống trước khi build lại. |
-| Thiếu ảnh khi đóng gói | Kiểm tra thư mục `assets` và chạy lại `build.bat` từ thư mục gốc của dự án. |
+| About 15 minutes awake | The pet is thirsty enough to drink tea. |
+| About 20 minutes awake | The pet is hungry enough to eat a snack. |
+| Energy below 50% | The pet becomes less active. |
+| Energy below 30% | The pet normally seeks a place to sleep. |
+| Energy below 15% | Deep sleep begins. The wake button is unavailable below 15%. A pet in deep sleep ignores wake-up clicks until energy reaches 40%. |
+| Sleeping | Energy recovers at 3 points every 2 minutes. The usual automatic sleep target is 85%. |
+
+Choose **Ngủ** (Sleep) to request a specific amount of recovery. Enter the **number of points to add**, or leave it blank to recover to 100%. For example, entering 20 at 45% energy sets a target of 65% and takes about 13 minutes 20 seconds. The dialog estimates the duration, and Settings shows a countdown and expected wake time.
+
+You can drag a sleeping pet without waking it. When waking is allowed, use **Đánh thức** (Wake up) or click the pet three times in quick succession. One or two clicks only make it stir. After a manual wake-up, the pet can stay awake past its usual 30% threshold until energy drops below 15%.
+
+## Optional Live2D rendering
+
+The five characters work in sprite mode out of the box. The repository includes the models, animation data, and C# integration for the four advanced characters. **The native Cubism Core DLL is distributed separately by Live2D.**
+
+1. Review the terms and download the [Cubism SDK for Native](https://www.live2d.com/en/sdk/download/native/).
+2. Locate the Windows x86_64 version of `Live2DCubismCore.dll`.
+3. For an installed copy, exit Miu and place the DLL **next to `Miu.exe`**. For a source build, place it in `assets\gemma-live2d\` before running `build.bat`.
+4. Restart Miu, choose an advanced character, and check **Tương tác → Live2D**.
+
+Keep the `Live2D` directory beside the executable. Its `.cells` and `.detail.bin` files supply animation textures and additional image detail. If the DLL is missing or cannot load, the app falls back to sprites.
+
+See the [Cubism Core notice](assets/gemma-live2d/Core-LICENSE.md) and [SDK notices](assets/gemma-live2d/LICENSE.md) for third-party licensing information.
+
+## Create a skin
+
+Open **Ngoại hình → Thêm skin…** (Add skin), give the skin a unique name, and select two transparent PNG sprite sheets. A sprite sheet is a grid of animation frames. Both sheets must use the same cell size.
+
+| Cell size | Movement sheet, 8 columns | Activity sheet, 5 columns × 7 rows |
+| --- | --- | --- |
+| 192 × 208 px | 1536 × 1040 or 1536 × 2288 px | 960 × 1456 px |
+| 384 × 416 px | 3072 × 2080 or 3072 × 4576 px | 1920 × 2912 px |
+
+### Movement sheet
+
+Use [Miu's movement PNG](assets/miu-spritesheet.png) as a template. Count rows from the top and place frames from left to right.
+
+| Row | Motion | Frames used |
+| --- | --- | --- |
+| 1 | Idle | First 6 |
+| 2 | Run right | All 8 |
+| 3 | Run left | All 8 |
+| 4 | Reserved | None |
+| 5 | Jump | First 5 |
+
+The importer accepts either 5 or 11 rows. The basic player uses the rows above. Keep unused cells transparent and align the feet to a consistent baseline to avoid visible jumps between frames.
+
+### Activity sheet
+
+Use [Miu's activity PNG](assets/miu-activities.png) as a template. Each row contains five frames. From top to bottom, the rows are **skincare, selfie, coding, tea, eating, sleeping, and reading**.
+
+Importing two PNGs creates a basic 2D skin. Advanced behaviors and Live2D require additional animation clips, models, and code. The importer copies the selected images into the local skin library, so keep your original artwork separately for editing.
+
+## Build from source
+
+Install the [.NET 8 SDK for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). The SDK includes the tools needed to compile the WPF application. Allow several GB of free disk space for the source assets, generated textures, and build output.
+
+From PowerShell, run the following commands.
+
+```powershell
+git clone https://github.com/khanhskyLVT/Miu-Desktop-Pets.git
+cd Miu-Desktop-Pets
+dotnet --list-sdks
+.\build.bat
+.\bin\publish\Miu.exe
+```
+
+If you downloaded the source ZIP, extract it first and run the last three commands from the directory containing `MiuDesktop.csproj`.
+
+The first build runs [GemmaPack](tools/GemmaPack/Pack.cs) to convert the animation sheets and motion manifests into indexed texture files. Large assets make this step take longer than a typical C# build. Wait for the `Built` message.
+
+**The repository's `build.bat` produces a framework-dependent Windows x64 app.** To run that build on another computer, copy the entire `bin\publish` folder and install the [.NET Desktop Runtime 8 x64](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) there. The release installer bundles the runtime separately.
+
+## Local data
+
+Press **Win + R**, enter `%LOCALAPPDATA%\MiuDesktopPublic`, and press Enter.
+
+| Path | Contents |
+| --- | --- |
+| `settings.json` | Selected character, size, theme, interaction preferences, needs, and saved sleep progress |
+| `skins\` | Imported PNG sheets and their skin manifests |
+
+To transfer your pet to another Windows account or computer, exit Miu from the tray, copy this folder, and restore it to the same location on the destination before launching Miu. To reset preferences, exit Miu and rename `settings.json` to `settings.json.bak`. This keeps imported skins available.
+
+The app checks the foreground process name to recognize editors. Cursor reactions use pointer position, typing reactions use the timing of keyboard events, and audio reactions analyze Windows playback audio. These behaviors run locally. You can turn off the optional typing and audio features in **Tương tác**.
+
+## Repository guide
+
+Start with [Program.cs](Program.cs) for the application lifecycle and [PetWindow.cs](PetWindow.cs) for the transparent desktop window. Several classes retain the name of the character they were first written for. For example, `GeminiBehavior` drives all four advanced characters.
+
+| Area | Files to explore |
+| --- | --- |
+| Character registration and PNG import | [PetSkin.cs](PetSkin.cs), [ImportedSkinStore.cs](ImportedSkinStore.cs), [Sprites.cs](Sprites.cs) |
+| Settings and persistence | [SettingsWindow.xaml](SettingsWindow.xaml), [SettingsWindow.xaml.cs](SettingsWindow.xaml.cs), [PetPreferences.cs](PetPreferences.cs) |
+| Activity selection and interruptions | [GeminiBehavior.cs](GeminiBehavior.cs), [GeminiActivityPlanner.cs](GeminiActivityPlanner.cs) |
+| Timings, needs, and reminders | [GeminiActivityTiming.cs](GeminiActivityTiming.cs), [GeminiNeeds.cs](GeminiNeeds.cs), [GeminiReminders.cs](GeminiReminders.cs) |
+| Desktop and audio integration | [DesktopWindow.cs](DesktopWindow.cs), [PlaybackMeter.cs](PlaybackMeter.cs) |
+| Sprite playback | [GeminiSprites.cs](GeminiSprites.cs), [GeminiClips.cs](GeminiClips.cs) |
+| Live2D models and motion | [GemmaCubism.cs](GemmaCubism.cs), [GemmaCubism.Actions.cs](GemmaCubism.Actions.cs), [GemmaActionPose.cs](GemmaActionPose.cs) |
+| Build inputs | [MiuDesktop.csproj](MiuDesktop.csproj), [assets](assets), [tools/GemmaPack](tools/GemmaPack) |
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Miu opens without a settings window | Double-click the tray icon, including in the hidden icons menu. Launching Miu again also opens Settings. |
+| The pet disappeared | Choose **Hiện pet** in the tray menu. If you changed monitors, use **Sang màn hình tiếp theo** in Appearance. |
+| The pet ignores an action | Check whether it is paused, sleeping, or finishing an automatic meal. Some actions also require a suitable window edge. |
+| Live2D is unavailable | Select an advanced skin. Check the x64 DLL beside the executable, the adjacent `Live2D` folder, and restart Miu. |
+| A custom skin fails to import | Check the exact PNG dimensions, row order, and matching cell sizes against the tables above. |
+| The build cannot find an SDK or reference pack | Run `dotnet --list-sdks`. Install the full .NET 8 SDK. [NuGet.Config](NuGet.Config) clears package sources, so the build relies on locally installed packs. |
+| The build reports a locked file | Choose **Thoát** from the tray before rebuilding. Closing the settings window alone leaves Miu running. |
+| A copied build fails on another PC | Copy all of `bin\publish` and check that the target PC has the x64 .NET 8 Desktop Runtime. |
