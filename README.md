@@ -9,7 +9,7 @@ Miu is a Windows desktop companion built with C#, WPF, and .NET 8. Pick one of f
 
 The app runs locally. Its behavior comes from timers, character needs, and desktop events. The character names refer to skins. You don't need an AI service, an account, or an API key.
 
-[Install on Windows](#install-on-windows) · [Controls](#controls) · [Characters](#characters) · [Create a skin](#create-a-skin) · [Build from source](#build-from-source) · [Troubleshooting](#troubleshooting) · [License](#license)
+[Install on Windows](#install-on-windows) · [Controls](#controls) · [Characters](#characters) · [Create a skin](#create-a-skin) · [Build from source](#build-from-source) · [Troubleshooting](#troubleshooting) · [License](#license) · [Disclaimer](#disclaimer)
 
 ![Miu on the Windows desktop alongside the dark settings window and character preview](images/demo.png)
 
@@ -203,3 +203,13 @@ The MIT license above covers the original software and documentation. It does no
 | DeepSeek Chan | [Navy Long Hair, Sailor Uniform and Whale Tail](https://xn--pssy23gqgbz2d718b.com/open-api/v1/works/sticker_223f2bf1c86e8ca71edf23c9.json) | The archive lists no creator or reuse license. |
 
 These records cover four reference images. The original Miu artwork has a separate provenance and is not covered by this list. Where reuse rights are unclear, obtain permission from the rights holder before distributing the artwork or builds that include it.
+
+## Disclaimer
+
+**Independent fan project.** Miu Desktop Pets is an unofficial project. The use of character names, artwork, or trademarks does not imply affiliation with, sponsorship by, or endorsement from their respective owners.
+
+**Artwork and permissions.** The [MIT License](LICENSE) covers the original code and documentation. It gives no additional rights to third-party artwork, character designs, models, or SDKs. A credit or source link alone does not establish permission to reuse an asset. Before sharing a modified skin or distributing a build, review the [artwork credits](#skin-artwork-and-credits) and obtain any permissions you need.
+
+**Warranty and liability.** The software is provided “as is.” The authors make no guarantee that it will run without errors or remain compatible with future versions of Windows. To the extent permitted by applicable law, the authors and copyright holders disclaim liability for claims or damages arising from use of the software, as described in the [MIT License](LICENSE).
+
+**Credit corrections and removal requests.** If you own rights to material included here and want to request a correction or removal, please [open a GitHub issue](https://github.com/khanhskyLVT/Miu-Desktop-Pets/issues) with the affected file or skin, a link to the original work, and the change you are requesting. Please keep private contact details and sensitive documents out of public issues.
