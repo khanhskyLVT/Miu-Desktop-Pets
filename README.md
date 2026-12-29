@@ -9,7 +9,7 @@ Miu is a Windows desktop companion built with C#, WPF, and .NET 8. Pick one of f
 
 The app runs locally. Its behavior comes from timers, character needs, and desktop events. The character names refer to skins. You don't need an AI service, an account, or an API key.
 
-[Install on Windows](#install-on-windows) · [Controls](#controls) · [Characters](#characters) · [Create a skin](#create-a-skin) · [Build from source](#build-from-source) · [Troubleshooting](#troubleshooting)
+[Install on Windows](#install-on-windows) · [Controls](#controls) · [Characters](#characters) · [Create a skin](#create-a-skin) · [Build from source](#build-from-source) · [Troubleshooting](#troubleshooting) · [License](#license)
 
 ![Miu on the Windows desktop alongside the dark settings window and character preview](images/demo.png)
 
@@ -182,3 +182,24 @@ Start with [Program.cs](Program.cs) for the application lifecycle and [PetWindow
 | The build cannot find an SDK or reference pack | Run `dotnet --list-sdks`. Install the full .NET 8 SDK. [NuGet.Config](NuGet.Config) clears package sources, so the build relies on locally installed packs. |
 | The build reports a locked file | Choose **Thoát** from the tray before rebuilding. Closing the settings window alone leaves Miu running. |
 | A copied build fails on another PC | Copy all of `bin\publish` and check that the target PC has the x64 .NET 8 Desktop Runtime. |
+
+## License
+
+Copyright © 2026 [khanhskyLVT](https://github.com/khanhskyLVT).
+
+The original Miu Desktop Pets code and documentation, including the GemmaPack build tool, are available under the [MIT License](LICENSE). You may use, modify, and distribute the software, including commercially. Keep the copyright and permission notices in all copies or substantial portions of the software.
+
+Third-party artwork, character models, and SDK components remain subject to their own terms. See the [Cubism Core notice](assets/gemma-live2d/Core-LICENSE.md) and [Live2D SDK notices](assets/gemma-live2d/LICENSE.md).
+
+### Skin artwork and credits
+
+The MIT license above covers the original software and documentation. It does not grant rights to the character artwork, sprite sheets, or model adaptations. The [DeepSeek Chan archive](https://xn--pssy23gqgbz2d718b.com/en/about) lists each work separately. Its download links do not establish permission to adapt or redistribute an image.
+
+| Skin | Reference artwork | Credit and reuse terms |
+| --- | --- | --- |
+| Gemma Chan | [Tech · Large full-body](https://xn--pssy23gqgbz2d718b.com/open-api/v1/works/sticker_92de2afc15c5a1ce0f4f41fb.json) | Design and artwork by [@甶丶](https://github.com/fuzhu-ai-chan/ai-chan-designs). Adapted into animation frames and a desktop pet rig. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) requires attribution, notice of changes, noncommercial use, and the same license for shared adaptations. |
+| Gemini Chan | [Swimsuit Character Sheet](https://xn--pssy23gqgbz2d718b.com/open-api/v1/works/sticker_e74af949f92bac02de38e9cb.json) | The archive lists no creator or reuse license. |
+| GPT Chan | [Silver-Haired Scholar Mage Character Sheet](https://xn--pssy23gqgbz2d718b.com/open-api/v1/works/sticker_9091f834c0b8f3bbbc273acb.json) | The archive credits Cirnumia. The creator and reuse license are unconfirmed. |
+| DeepSeek Chan | [Navy Long Hair, Sailor Uniform and Whale Tail](https://xn--pssy23gqgbz2d718b.com/open-api/v1/works/sticker_223f2bf1c86e8ca71edf23c9.json) | The archive lists no creator or reuse license. |
+
+These records cover four reference images. The original Miu artwork has a separate provenance and is not covered by this list. Where reuse rights are unclear, obtain permission from the rights holder before distributing the artwork or builds that include it.
